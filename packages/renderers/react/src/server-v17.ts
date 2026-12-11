@@ -2,8 +2,8 @@ import type { AstroComponentMetadata, NamedSSRLoadedRendererValue } from '@astro
 import React from 'react';
 import ReactDOM from 'react-dom/server';
 import StaticHtml from './static-html.js';
+import { slotName } from './slot-name.js';
 
-const slotName = (str: string) => str.trim().replace(/[-_]([a-z])/g, (_, w) => w.toUpperCase());
 const reactTypeof = Symbol.for('react.element');
 
 function check(Component: any, props: Record<string, any>, children: any) {

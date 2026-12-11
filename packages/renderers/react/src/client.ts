@@ -1,5 +1,6 @@
 import { createElement, startTransition } from 'react';
 import { createRoot, hydrateRoot, type Root } from 'react-dom/client';
+import { slotName } from './slot-name.js';
 import StaticHtml from './static-html.js';
 
 function isAlreadyHydrated(element: HTMLElement) {
@@ -105,7 +106,8 @@ export default (element: HTMLElement) =>
 			formState,
 		};
 		for (const [key, value] of Object.entries(slotted)) {
-			props[key] = createElement(StaticHtml, { value, name: key });
+			const name = slotName(key);
+			props[name] = createElement(StaticHtml, { value, name });
 		}
 
 		const componentEl = createElement(

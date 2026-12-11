@@ -75,3 +75,39 @@ test.describe('React client id generation', () => {
 		expect(clientOnlyId0).not.toEqual(clientOnlyId1);
 	});
 });
+
+test.describe('React named slots', () => {
+	test('camelCases kebab-case and snake_case named slots on the client', async ({
+		page,
+		astro,
+	}) => {
+		const consoleErrors: string[] = [];
+		page.on('console', (msg) => {
+			if (msg.type() === 'error') {
+				consoleErrors.push(msg.text());
+			}
+		});
+
+		await page.goto(astro.resolveUrl('/named-slots/'));
+
+		const clientOnly = page.locator('#client-only-slots');
+		await waitForHydrate(page, clientOnly);
+		await expect(clientOnly.locator('.slot-header')).toHaveText('Client-only header');
+		await expect(clientOnly.locator('.slot-footer')).toHaveText('Client-only footer');
+		await expect(clientOnly).toHaveAttribute('data-extra-keys', '');
+
+		const conditional = page.locator('#conditional-slot');
+		await waitForHydrate(page, conditional);
+		await expect(conditional.locator('.slot-body')).toHaveText('closed');
+		await conditional.locator('button').click();
+		await expect(conditional.locator('.slot-body')).toHaveText('Revealed content');
+
+		const hydrated = page.locator('#hydrated-slots');
+		await waitForHydrate(page, hydrated);
+		await expect(hydrated.locator('.slot-header')).toHaveText('Hydrated header');
+		await expect(hydrated.locator('.slot-footer')).toHaveText('Hydrated footer');
+		await expect(hydrated).toHaveAttribute('data-extra-keys', '');
+
+		expect(consoleErrors).toEqual([]);
+	});
+});

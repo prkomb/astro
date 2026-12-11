@@ -5,8 +5,8 @@ import { incrementId } from './context.js';
 import StaticHtml from './static-html.js';
 import type { RendererContext, RendererOptions } from './types.js';
 import { createFilter } from '@astrojs/internal-helpers/create-filter';
+import { slotName } from './slot-name.js';
 
-const slotName = (str: string) => str.trim().replace(/[-_]([a-z])/g, (_, w) => w.toUpperCase());
 const reactTypeof = Symbol.for('react.element');
 const reactTransitionalTypeof = Symbol.for('react.transitional.element');
 

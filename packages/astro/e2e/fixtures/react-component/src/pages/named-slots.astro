@@ -1,0 +1,26 @@
+---
+import { ConditionalNamedSlot, NamedSlotCard } from '../components/NamedSlots.jsx';
+---
+
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="data:," />
+		<title>React named slots</title>
+	</head>
+	<body>
+		<NamedSlotCard id="client-only-slots" client:only="react">
+			<p slot="my-header">Client-only header</p>
+			<p slot="my_footer">Client-only footer</p>
+		</NamedSlotCard>
+
+		<ConditionalNamedSlot id="conditional-slot" client:load>
+			<p slot="extra-info">Revealed content</p>
+		</ConditionalNamedSlot>
+
+		<NamedSlotCard id="hydrated-slots" client:load>
+			<p slot="my-header">Hydrated header</p>
+			<p slot="my_footer">Hydrated footer</p>
+		</NamedSlotCard>
+	</body>
+</html>
